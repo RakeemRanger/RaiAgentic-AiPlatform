@@ -1,0 +1,44 @@
+parameters:
+  - name: appName
+    type: string
+    default: Agentic
+    values:
+      - Agentic
+  - name: environment
+    type: string
+    values:
+      - test
+      - stage
+      - prod
+
+resources:
+  repositories:
+    - repository: RaiSettings
+      name: RakeemRanger/Rai.Agentic.Settings
+      type: github
+
+variables:
+  SETTINGS_PATH: "$(Build.SourceDirectory)/Rai.Agentic.Settings/src/${{ parameters.appName }}/${{ parameters.environment }}/agent-${{ parameters.environment }}.json"
+  BUILD_SCRIPT: "$(Build.SourceDirectory)/RaiAgentic-AiPlatform/.pipelines/build/build.py"
+
+steps:
+  - checkout: self
+
+  - checkout:  RaiSettings
+
+  - task: PowerShell@2
+    displayName: 'Read Agent Configs'
+    inputs:
+      targetType: inline
+      script: | 
+        $settingsPath = "{{ variables.SETTINGS_PATH }}"
+        if (Test-Path $settingsPath) {
+          pyhton3 $BUILD_SCRIPT \
+          --settings $settingsPath
+        } else {
+          Write-Error "Settings File not found" 
+        }
+        
+
+
+  
