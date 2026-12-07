@@ -24,7 +24,7 @@ steps:
         $settingsPath = "{{ variables.SETTINGS_PATH }}"
         if (Test-Path $settingsPath) {
           pyhton3 $BUILD_SCRIPT \
-          --settings $settingsPath
+          -s $settingsPath
         } else {
           Write-Error "Settings File not found" 
         }
