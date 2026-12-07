@@ -3,15 +3,8 @@ import sys
 import argparse
 import subprocess
 import os
+from ..scripts import run_cmd
 
-def run_command(cmd: list[str]):
-    try:
-        results = subprocess.run(cmd, capture_output=True)
-        if results.returncode != 0:
-            return 1, results.stderr
-        return results.returncode, results.stdout
-    except Exception as e:
-        return 1, e
 
 class BuildAgent:
     """
@@ -21,6 +14,7 @@ class BuildAgent:
         self.app = ''
 
     def get_settings(self, settings_path):
+        run_cmd(['pwd'])
         with open(settings_path, 'r') as file:
             settings = json.load(file)
 
