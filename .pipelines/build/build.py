@@ -38,3 +38,5 @@ def main():
         build = BuildAgent()
         build.get_settings()
 
+if __name__ == '__main__':
+    main()
