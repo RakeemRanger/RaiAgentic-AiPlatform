@@ -22,7 +22,7 @@ steps:
       versionSpec: '3.11'
 
   - task: PowerShell@2
-    displayName: 'Read Agent Configs'
+    displayName: 'Agent Build Bundle'
     env:
       SETTINGS_PATH: $(SETTINGS_PATH)
       BUILD_SCRIPT: $(BUILD_SCRIPT)
