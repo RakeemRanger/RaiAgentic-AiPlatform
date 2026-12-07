@@ -26,7 +26,7 @@ resources:
 
 variables:
   SETTINGS_PATH: '$(Build.SourcesDirectory)/Rai.Agentic.Settings/src/${{ parameters.appName }}/${{ parameters.environment }}/agent-${{ parameters.environment }}.json'
-  BUILD_SCRIPT: '$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/.pipelines/build/build.py'
+  BUILD_SCRIPT: '$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/.pipelines/scripts/build.py'
 
 extends:
   template: /v2/rai-arm-governed-pipeline.yml@templates

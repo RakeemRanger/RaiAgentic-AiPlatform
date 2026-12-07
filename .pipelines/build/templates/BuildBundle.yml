@@ -24,6 +24,9 @@ steps:
     inputs:
       targetType: inline
       script: | 
+        $testPath = $(Build.DefinitionName)/tests
+        pytest -m unit
+        pytest -
         $settingsPath = $env:SETTINGS_PATH
         if (Test-Path $settingsPath) {
           python $env:BUILD_SCRIPT -s $settingsPath
