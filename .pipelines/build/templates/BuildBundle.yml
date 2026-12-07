@@ -11,17 +11,6 @@ parameters:
       - stage
       - prod
 
-resources:
-  repositories:
-    - repository: RaiSettings
-      name: RakeemRanger/Rai.Agentic.Settings
-      type: github
-      endpoint: github.com_RakeemRanger (1)
-
-variables:
-  SETTINGS_PATH: "$[Build.SourceDirectory]/Rai.Agentic.Settings/src/${{ parameters.appName }}/${{ parameters.environment }}/agent-${{ parameters.environment }}.json"
-  BUILD_SCRIPT: "$[Build.SourceDirectory]/RaiAgentic-AiPlatform/.pipelines/build/build.py"
-
 steps:
   - checkout: self
 

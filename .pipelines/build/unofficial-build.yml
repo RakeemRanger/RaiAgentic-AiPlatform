@@ -1,4 +1,12 @@
 
+parameters:
+  - name: environment
+    type: string
+    default: test
+    values:
+      - test
+      - stage
+      - prod
 
 resources:
   repositories:
@@ -7,15 +15,27 @@ resources:
       type: github
       ref: refs/heads/main
       endpoint: github.com_RakeemRanger (1)
+    - repository: RaiSettings
+      name: RakeemRanger/Rai.Agentic.Settings
+      type: github
+      endpoint: github.com_RakeemRanger (1)
+
+variables:
+  SETTINGS_PATH: '$(Build.SourcesDirectory)/Rai.Agentic.Settings/src/Agentic/${{ parameters.environment }}/agent-${{ parameters.environment }}.json'
+  BUILD_SCRIPT: '$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/.pipelines/build/build.py'
 
 extends:
-  template:  $[Build.SourceDirectory]/RangerAi.GovernedPipelines/v2/rai-arm-governed-pipeline@templates
+  template: /v2/rai-arm-governed-pipeline.yml@templates
   parameters:
     pipelineKind: build-unofficial
-    buildSteps:
-      extends: $[Build.SourceDirectory]/RangerAi.GovernedPipelines/v2/build/rai-arm-governed-build-unofficial.yml
-      parameters:
-        buildSteps:
-          template: $[Build.SourceDirectory]/.pipelines/build/BuildBundle.yml@self
+    buildStages:
+      - stage: Build
+        jobs:
+          - job: BuildBundle
+            pool:
+              vmImage: windows-latest
+            steps:
+              - template: /.pipelines/build/templates/BuildBundle.yml@self
+                parameters:
+                  environment: ${{ parameters.environment }}
 
-    
