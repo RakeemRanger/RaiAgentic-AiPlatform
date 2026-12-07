@@ -9,13 +9,13 @@ resources:
       endpoint: github.com_RakeemRanger (1)
 
 extends:
-  template:  $(Build.SourceDirectory)/RangerAi.GovernedPipelines/v2/rai-arm-governed-pipeline@templates
+  template:  $[Build.SourceDirectory]/RangerAi.GovernedPipelines/v2/rai-arm-governed-pipeline@templates
   parameters:
     pipelineKind: build-unofficial
     buildSteps:
-      extends: $(Build.SourceDirectory)/RangerAi.GovernedPipelines/v2/build/rai-arm-governed-build-unofficial.yml
+      extends: $[Build.SourceDirectory]/RangerAi.GovernedPipelines/v2/build/rai-arm-governed-build-unofficial.yml
       parameters:
         buildSteps:
-          template: $(Build.SourcesDirectory)/.pipelines/build/BuildBundle.yml@self
+          template: $[Build.SourceDirectory]/.pipelines/build/BuildBundle.yml@self
 
     
