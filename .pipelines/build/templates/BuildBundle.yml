@@ -21,7 +21,7 @@ steps:
     inputs:
       targetType: inline
       script: | 
-        $settingsPath = "{{ variables.SETTINGS_PATH }}"
+        $settingsPath = "${{ variables.SETTINGS_PATH }}"
         if (Test-Path $settingsPath) {
           pyhton3 $BUILD_SCRIPT \
           -s $settingsPath
