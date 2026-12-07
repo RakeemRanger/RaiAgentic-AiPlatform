@@ -20,15 +20,12 @@ class BuildAgent:
     def __init__(self):
         self.app = ''
 
-    def get_settings(self, ):
-        try:
-            settings_path = os.gentenv('settingsPath')
-        except Exception as e:
-            print(e)
+    def get_settings(self, settings_path):
         with open(settings_path, 'r') as file:
-            settings = json.loads(file)
+            settings = json.load(file)
 
-        print (settings)
+        print('Settings loaded successfully')
+        return settings
 
 def main():
     parser = argparse.ArgumentParser()
@@ -36,7 +33,7 @@ def main():
     args = parser.parse_args()
     if args.settings is not None:
         build = BuildAgent()
-        build.get_settings()
+        build.get_settings(args.settings)
 
 if __name__ == '__main__':
     main()

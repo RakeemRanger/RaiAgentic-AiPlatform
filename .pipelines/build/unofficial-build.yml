@@ -1,5 +1,10 @@
 
 parameters:
+  - name: appName
+    type: string
+    default: Agentic
+    values:
+      - Agentic
   - name: environment
     type: string
     default: test
@@ -20,7 +25,7 @@ resources:
       endpoint: github.com_RakeemRanger (1)
 
 variables:
-  SETTINGS_PATH: '$(Build.SourcesDirectory)/Rai.Agentic.Settings/src/Agentic/${{ parameters.environment }}/agent-${{ parameters.environment }}.json'
+  SETTINGS_PATH: '$(Build.SourcesDirectory)/Rai.Agentic.Settings/src/${{ parameters.appName }}/${{ parameters.environment }}/agent-${{ parameters.environment }}.json'
   BUILD_SCRIPT: '$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/.pipelines/build/build.py'
 
 extends:
@@ -36,5 +41,6 @@ extends:
             steps:
               - template: /.pipelines/build/templates/BuildBundle.yml@self
                 parameters:
+                  appName: ${{ parameters.appName }}
                   environment: ${{ parameters.environment }}
 
