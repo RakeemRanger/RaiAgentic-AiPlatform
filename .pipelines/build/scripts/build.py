@@ -3,7 +3,7 @@ import sys
 import argparse
 import subprocess
 import os
-from run_cmd import run_cmd
+from run_cmd import run_command
 
 
 class BuildAgent:
@@ -14,7 +14,7 @@ class BuildAgent:
         self.app = ''
 
     def get_settings(self, settings_path):
-        print(run_cmd(['az','--help']))
+        print(run_command(['az','--help']))
         with open(settings_path, 'r') as file:
             settings = json.load(file)
 
