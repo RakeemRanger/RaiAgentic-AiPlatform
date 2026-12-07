@@ -25,7 +25,7 @@ class BuildAgent:
             settings = json.load(file)
 
         print('Settings loaded successfully')
-        return settings
+        print(settings)
 
 def main():
     parser = argparse.ArgumentParser()
