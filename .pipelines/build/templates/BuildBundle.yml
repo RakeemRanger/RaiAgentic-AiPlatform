@@ -18,13 +18,18 @@ steps:
 
   - task: PowerShell@2
     displayName: 'Read Agent Configs'
+    env:
+      SETTINGS_PATH: $(SETTINGS_PATH)
+      BUILD_SCRIPT: $(BUILD_SCRIPT)
     inputs:
       targetType: inline
       script: | 
-        $settingsPath = "${{ variables.SETTINGS_PATH }}"
+        $settingsPath = $env:SETTINGS_PATH
         if (Test-Path $settingsPath) {
-          pyhton3 $BUILD_SCRIPT \
-          -s $settingsPath
+          python $env:BUILD_SCRIPT -s $settingsPath
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
         } else {
           Write-Error "Settings File not found $settingsPath" 
         }

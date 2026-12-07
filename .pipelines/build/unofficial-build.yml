@@ -6,7 +6,6 @@ parameters:
     values:
       - test
       - stage
-      - prod
 
 resources:
   repositories:
