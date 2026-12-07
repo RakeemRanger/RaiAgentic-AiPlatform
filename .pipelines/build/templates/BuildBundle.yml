@@ -26,7 +26,7 @@ steps:
           pyhton3 $BUILD_SCRIPT \
           -s $settingsPath
         } else {
-          Write-Error "Settings File not found" 
+          Write-Error "Settings File not found $settingsPath" 
         }
         
 
