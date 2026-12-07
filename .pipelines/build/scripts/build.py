@@ -14,7 +14,7 @@ class BuildAgent:
         self.app = ''
 
     def get_settings(self, settings_path):
-        print(run_command(['az','--help']))
+        run_command(['az','--help'])
         with open(settings_path, 'r') as file:
             settings = json.load(file)
 
