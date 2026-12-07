@@ -1,0 +1,10 @@
+using 'main.bicep'
+
+param environment = ''
+param GroupName = ''
+param msi_name = ''
+param region = ''
+param FoundryAccountName = ''
+param FoundryProjectName = ''
+param ModelDeploymentName = ''
+param ModleName = ''

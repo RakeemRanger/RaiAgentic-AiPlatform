@@ -1,0 +1,20 @@
+
+
+resources:
+  repositories:
+    - repository: templates
+      name: RakeemRanger/RangerAi.GovernedPipelines
+      type: github
+      ref: refs/heads/main
+
+extends:
+  template:  $(Build.SourceDirectory)/RangerAi.GovernedPipelines/v2/rai-arm-governed-pipeline@templates
+  parameters:
+    pipelineKind: build-unofficial
+    buildSteps:
+      extends: $(Build.SourceDirectory)/RangerAi.GovernedPipelines/v2/build/rai-arm-governed-build-unofficial.yml
+      parameters:
+        buildSteps:
+          template: $(Build.SourcesDirectory)/.pipelines/build/BuildBundle.yml@self
+
+    
