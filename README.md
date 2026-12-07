@@ -14,7 +14,7 @@ The build's `Read Agent Configs` PowerShell task runs `.pipelines/build/scripts/
 
 The script loads JSON, runs `az --help`, and uses `run_cmd.py` for subprocess execution. Command output is written to the job log; a missing command or nonzero exit fails Python and the PowerShell task. Do not print settings, tokens, or other secrets to logs. `az --help` checks CLI availability only; it does not authenticate to Azure. Azure operations requiring authentication should use an appropriately scoped Azure service connection and an authenticated task.
 
-The current pipeline relies on the Python available on the hosted image and does not pin a version. For reproducible runs, add `UsePythonVersion@0` before the script and select a version supported by the project. Install any future dependencies explicitly and run tests using that same interpreter. For local checks, use a supported Python version and Azure CLI, then run:
+The build selects Python 3.11 with `UsePythonVersion@0` before running the script. Install any future dependencies explicitly and run tests using that same interpreter. For local checks, use Python 3.11 and Azure CLI, then run:
 
 ```sh
 python .pipelines/build/scripts/build.py -s /path/to/agent-test.json

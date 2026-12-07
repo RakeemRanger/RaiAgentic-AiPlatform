@@ -16,6 +16,11 @@ steps:
 
   - checkout:  RaiSettings
 
+  - task: UsePythonVersion@0
+    displayName: 'Pin Python Version to build'
+    inputs:
+      versionSpec: '3.11'
+
   - task: PowerShell@2
     displayName: 'Read Agent Configs'
     env:
