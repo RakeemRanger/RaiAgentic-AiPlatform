@@ -3,7 +3,7 @@ import sys
 import argparse
 import subprocess
 import os
-from scripts.run_cmd import run_cmd
+from run_cmd import run_cmd
 
 
 class BuildAgent:
