@@ -6,6 +6,7 @@ resources:
       name: RakeemRanger/RangerAi.GovernedPipelines
       type: github
       ref: refs/heads/main
+      endpoint: github.com_RakeemRanger (1)
 
 extends:
   template:  $(Build.SourceDirectory)/RangerAi.GovernedPipelines/v2/rai-arm-governed-pipeline@templates
