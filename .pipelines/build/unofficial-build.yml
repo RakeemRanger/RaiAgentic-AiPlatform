@@ -35,7 +35,7 @@ extends:
     buildStages:
       - stage: Build
         jobs:
-          - job: BuildBundle
+          - job: AgentBuildBundle
             pool:
               vmImage: windows-latest
             steps:
