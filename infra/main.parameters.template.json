@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "GroupName": { "value": "__GROUP_NAME__" },
+    "region": { "value": "__REGION__" },
+    "msi_name": { "value": "__MSI_NAME__" },
+    "environment": { "value": "__ENVIRONMENT__" },
+    "FoundryAccountName": { "value": "__FOUNDRY_ACCOUNT_NAME__" },
+    "FoundryProjectName": { "value": "__FOUNDRY_PROJECT_NAME__" },
+    "ModelDeploymentName": { "value": "__MODEL_DEPLOYMENT_NAME__" },
+    "ModleName": { "value": "__MODEL_NAME__" }
+  }
+}

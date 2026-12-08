@@ -10,8 +10,10 @@ parameters:
       - test
       - stage
       - prod
+  - name: region
+    type: string
 
-steps:
+steps: 
   - checkout: self
 
   - checkout:  RaiSettings
@@ -22,22 +24,59 @@ steps:
       versionSpec: '3.11'
 
   - task: PowerShell@2
+    displayName: 'Install test dependencies'
+    inputs:
+      targetType: inline
+      script: |
+        python -m pip install -r "$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/test/requirements.txt"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PowerShell@2
+    displayName: 'Run all Python tests'
+    inputs:
+      targetType: inline
+      script: |
+        python -m pytest "$(Build.SourcesDirectory)/RaiAgentic-AiPlatform/test" --junitxml="$(Agent.TempDirectory)/pytest-results.xml"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PublishTestResults@2
+    displayName: 'Publish Python test results'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: '$(Agent.TempDirectory)/pytest-results.xml'
+      testRunTitle: 'Python tests'
+
+  - task: PowerShell@2
     displayName: 'Agent Build Bundle'
     env:
       SETTINGS_PATH: $(SETTINGS_PATH)
       BUILD_SCRIPT: $(BUILD_SCRIPT)
+      PARAMETER_TEMPLATE: $(Build.SourcesDirectory)/RaiAgentic-AiPlatform/infra/main.parameters.template.json
+      PARAMETER_OUTPUT: $(Build.ArtifactStagingDirectory)/raiagentic-aiplatform/main.parameters.json
+      BICEP_TEMPLATE: $(Build.SourcesDirectory)/RaiAgentic-AiPlatform/infra/main.bicep
+      ARM_OUTPUT: $(Build.ArtifactStagingDirectory)/raiagentic-aiplatform/main.json
+      DEPLOYMENT_ENVIRONMENT: ${{ parameters.environment }}
+      DEPLOYMENT_REGION: ${{ parameters.region }}
     inputs:
       targetType: inline
       script: | 
         $settingsPath = $env:SETTINGS_PATH
         if (Test-Path $settingsPath) {
-          python $env:BUILD_SCRIPT -s $settingsPath
+          python $env:BUILD_SCRIPT -s $settingsPath --template $env:PARAMETER_TEMPLATE --output $env:PARAMETER_OUTPUT --environment $env:DEPLOYMENT_ENVIRONMENT --region $env:DEPLOYMENT_REGION --bicep $env:BICEP_TEMPLATE --arm-output $env:ARM_OUTPUT
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
         } else {
           Write-Error "Settings File not found $settingsPath" 
         }
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish ARM build bundle'
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/raiagentic-aiplatform'
+      artifact: 'drop_raiagentice-aiplatofrom'
+      publishLocation: pipeline
         
 
 

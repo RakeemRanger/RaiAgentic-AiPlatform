@@ -11,6 +11,9 @@ parameters:
     values:
       - test
       - stage
+  - name: region
+    type: string
+    default: eastus
 
 resources:
   repositories:
@@ -43,4 +46,5 @@ extends:
                 parameters:
                   appName: ${{ parameters.appName }}
                   environment: ${{ parameters.environment }}
+                  region: ${{ parameters.region }}
 
