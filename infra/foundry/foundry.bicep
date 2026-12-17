@@ -4,7 +4,7 @@ param azureRegion string = resourceGroup().location
 param foundryAccountName string
 param foundryProjectName string
 param foundryUamiId string
-param disableLocalAuth bool = false
+param disableLocalAuth bool = true
 param foundryModelDeploymentName string
 param foundryProviderName string
 param foundryModelName string
@@ -28,7 +28,7 @@ resource foundryAccnt 'Microsoft.CognitiveServices/accounts@2026-11-15-preview' 
   properties: {
     allowProjectManagement: true
     customSubDomainName: toLower(foundryAccountName)
-    disableLocalAuth: false
+    disableLocalAuth: disableLocalAuth
     defaultProject: foundryProjectName
     publicNetworkAccess: 'Disabled'
 
