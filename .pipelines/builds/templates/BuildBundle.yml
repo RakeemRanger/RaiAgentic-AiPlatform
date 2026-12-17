@@ -1,0 +1,57 @@
+
+parameters:
+  - name: artifactName
+    type: string
+    default: drop_raiagentic-aiplatform
+
+steps:
+  - checkout: self
+
+  - task: UsePythonVersion@0
+    displayName: 'Pin Python Version to Build'
+    inputs:
+      versionSpec: '3.11'
+
+  - task: PowerShell@2
+    displayName: 'Install test dependencies'
+    inputs:
+      targetType: inline
+      script: |
+        python -m pip install -r "$(Build.SourcesDirectory)/test/requirements.txt"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PowerShell@2
+    displayName: 'Run all Python tests'
+    inputs:
+      targetType: inline
+      script: |
+        python -m pytest "$(Build.SourcesDirectory)/test" --junitxml="$(Agent.TempDirectory)/pytest-results.xml"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PublishTestResults@2
+    displayName: 'Publish Python test results'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: '$(Agent.TempDirectory)/pytest-results.xml'
+      testRunTitle: 'Python tests'
+
+  - task: PowerShell@2
+    displayName: 'Build ARM bundle'
+    env:
+      BUILD_SCRIPT: $(BUILD_SCRIPT)
+      PARAMETER_TEMPLATE: $(Build.SourcesDirectory)/infra/main.parameters-template.json
+      BICEP_TEMPLATE: $(Build.SourcesDirectory)/infra/main.bicep
+      OUTPUT_DIRECTORY: $(Build.ArtifactStagingDirectory)/raiagentic-aiplatform
+    inputs:
+      targetType: inline
+      script: | 
+        python $env:BUILD_SCRIPT --template $env:PARAMETER_TEMPLATE --bicep $env:BICEP_TEMPLATE --output-directory $env:OUTPUT_DIRECTORY
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish ARM build bundle'
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/raiagentic-aiplatform'
+      artifact: '${{ parameters.artifactName }}'
+      publishLocation: pipeline

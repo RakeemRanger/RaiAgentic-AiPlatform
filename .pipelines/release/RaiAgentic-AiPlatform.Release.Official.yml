@@ -1,0 +1,48 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: environment
+    type: string
+    default: test
+    values:
+      - test
+      - stage
+      - prod
+  - name: geography
+    type: string
+    default: eastus
+    values:
+      - eastus
+
+resources:
+  repositories:
+    - repository: templates
+      name: RakeemRanger/RangerAi.GovernedPipelines
+      type: github
+      ref: refs/heads/main
+      endpoint: github.com_RakeemRanger (1)
+    - repository: RaiSettings
+      name: RakeemRanger/Rai.Agentic.Settings
+      type: github
+      ref: refs/heads/main
+      endpoint: github.com_RakeemRanger (1)
+  pipelines:
+    - pipeline: build
+      source: RaiAgentic-AiPlatform-Official-Build
+      branch: refs/heads/main
+      trigger: none
+
+extends:
+  template: /v2/rai-arm-governed-pipeline.yml@templates
+  parameters:
+    pipelineKind: release-official
+    armArtifactName: drop_official-arm-template
+    settingsEnvironment: ${{ parameters.environment }}
+    location: ${{ parameters.geography }}
+    reconcileSteps:
+      - template: /.pipelines/release/templates/RaiAgentic-AiPlatform.Reconcile.yml@self
+        parameters:
+          environment: ${{ parameters.environment }}
+          geography: ${{ parameters.geography }}
+          armArtifactName: drop_official-arm-template

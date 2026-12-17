@@ -1,0 +1,25 @@
+resources:
+  repositories:
+    - repository: templates
+      name: RakeemRanger/RangerAi.GovernedPipelines
+      type: github
+      ref: refs/heads/main
+      endpoint: github.com_RakeemRanger (1)
+
+variables:
+  BUILD_SCRIPT: '$(Build.SourcesDirectory)/.pipelines/scripts/builds/build.py'
+
+extends:
+  template: /v2/rai-arm-governed-pipeline.yml@templates
+  parameters:
+    pipelineKind: build-official
+    buildStages:
+      - stage: Build
+        jobs:
+          - job: AiPlatformBuildBundle
+            pool:
+              vmImage: windows-latest
+            steps:
+              - template: /.pipelines/builds/templates/BuildBundle.yml@self
+                parameters:
+                  artifactName: drop_arm-template

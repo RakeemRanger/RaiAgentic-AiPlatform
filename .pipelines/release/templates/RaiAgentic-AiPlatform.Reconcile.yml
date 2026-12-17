@@ -1,0 +1,73 @@
+parameters:
+  - name: environment
+    type: string
+    values:
+      - test
+      - stage
+      - prod
+  - name: geography
+    type: string
+    default: eastus
+    values:
+      - eastus
+  - name: armArtifactName
+    type: string
+    default: drop_arm-template
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: 'Select Python for deployment reconciliation'
+    inputs:
+      versionSpec: '3.11'
+
+  - task: PowerShell@2
+    displayName: 'Install reconciliation dependencies'
+    inputs:
+      targetType: inline
+      script: |
+        python -m pip install -r "$(Build.Repository.LocalPath)/test/requirements.txt"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  - task: PowerShell@2
+    displayName: 'Resolve environment settings and ARM parameters'
+    env:
+      APP_ROOT: $(Build.Repository.LocalPath)
+      SETTINGS_ROOT: $(Pipeline.Workspace)/s/Rai.Agentic.Settings
+      ARM_ARTIFACT: $(Pipeline.Workspace)/build/${{ parameters.armArtifactName }}
+      SETTINGS_ENVIRONMENT: ${{ parameters.environment }}
+      SETTINGS_GEOGRAPHY: ${{ parameters.geography }}
+      PARAMETERS_OUTPUT: $(Agent.TempDirectory)/rai-aiplatform.parameters.json
+      DEPLOYMENT_CONTEXT_OUTPUT: $(Agent.TempDirectory)/rai-aiplatform-deployment-context.json
+    inputs:
+      targetType: inline
+      script: |
+        $settingsPath = Join-Path $env:SETTINGS_ROOT "src/Agentic/$env:SETTINGS_ENVIRONMENT/$($env:SETTINGS_GEOGRAPHY)-$($env:SETTINGS_ENVIRONMENT).json"
+        if (-not (Test-Path -LiteralPath $settingsPath -PathType Leaf)) {
+          throw "Settings file not found: $settingsPath"
+        }
+
+        $resolver = Join-Path $env:APP_ROOT '.pipelines/scripts/release/reconcile_release.py'
+        $bindings = Join-Path $env:APP_ROOT 'src/Deploy/Foundry/ReconcileFoundry.json'
+        $template = Join-Path $env:ARM_ARTIFACT 'main.parameters.template.json'
+        python $resolver --settings $settingsPath --bindings $bindings --template $template --parameters-output $env:PARAMETERS_OUTPUT --context-output $env:DEPLOYMENT_CONTEXT_OUTPUT
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        $context = Get-Content -LiteralPath $env:DEPLOYMENT_CONTEXT_OUTPUT -Raw | ConvertFrom-Json
+        Write-Host "##vso[task.setvariable variable=ResolvedResourceGroupName]$($context.resourceGroupName)"
+        Write-Host "##vso[task.setvariable variable=ResolvedDeploymentLocation]$($context.location)"
+        Write-Host "##vso[task.setvariable variable=CreateResourceGroup]$($context.createResourceGroup.ToString().ToLowerInvariant())"
+        Write-Host "##vso[task.setvariable variable=ArmParametersPath]$env:PARAMETERS_OUTPUT"
+
+  - task: AzureCLI@2
+    displayName: 'Create resource group when enabled in settings'
+    condition: and(succeeded(), eq(variables['CreateResourceGroup'], 'true'))
+    inputs:
+      azureSubscription: 'rai-ccf-arm-dev'
+      scriptType: pscore
+      scriptLocation: inlineScript
+      inlineScript: |
+        az group create `
+          --name '$(ResolvedResourceGroupName)' `
+          --location '$(ResolvedDeploymentLocation)' `
+          --output none
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

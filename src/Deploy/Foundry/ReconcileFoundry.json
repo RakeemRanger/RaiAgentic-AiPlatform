@@ -1,7 +1,8 @@
 {
     "deployment": {
         "resourceGroupName": "$config(foundryAgents.infrastructure.foundryGroupName)",
-        "location": "$config(foundryAgents.infrastructure.azureRegion)"
+        "location": "$config(foundryAgents.infrastructure.azureRegion)",
+        "createResourceGroup": "$config(foundryAgents.infrastructure.createResourceGroup)"
     },
     "reconcile": [
         {
@@ -51,10 +52,6 @@
         {
             "find": "__deploymentCapacity__",
             "replaceWith": "$config(foundryAgents.infrastructure.deploymentCapacity)"
-        },
-        {
-            "find": "__foundryProjectEndpoint__",
-            "replaceWith": "$config(foundryAgents.infrastructure.foundryProjectEndpoint)"
         }
     ]
 }
