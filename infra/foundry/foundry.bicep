@@ -28,8 +28,10 @@ resource foundryAccnt 'Microsoft.CognitiveServices/accounts@2026-11-15-preview' 
   properties: {
     allowProjectManagement: true
     customSubDomainName: toLower(foundryAccountName)
-    disableLocalAuth: disableLocalAuth
+    disableLocalAuth: false
     defaultProject: foundryProjectName
+    publicNetworkAccess: 'Disabled'
+
   }
 }
 
