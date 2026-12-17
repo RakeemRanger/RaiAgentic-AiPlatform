@@ -1,0 +1,63 @@
+{
+    "deployment": {
+        "resourceGroupName": "$config(foundryAgents.infrastructure.foundryGroupName)",
+        "location": "$config(foundryAgents.infrastructure.azureRegion)"
+    },
+    "reconcile": [
+        {
+            "find": "__azureRegion__",
+            "replaceWith": "$config(foundryAgents.infrastructure.azureRegion)"
+        },
+        {
+            "find": "__foundryMsiName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryMsiName)"
+        },
+        {
+            "find": "__foundryProjectName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryProjectName)"
+        },
+        {
+            "find": "__foundryUamiId__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryUamiId)"
+        },
+        {
+            "find": "__disableLocalAuth__",
+            "replaceWith": "$config(foundryAgents.infrastructure.disableLocalAuth)"
+        },
+        {
+            "find": "__foundryModelDeploymentName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryModelDeploymentName)"
+        },
+        {
+            "find": "__foundryModelName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryModelName)"
+        },
+        {
+            "find": "__FoundryAccountName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryAccountName)"
+        },
+        {
+            "find": "__foundryProviderName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryProviderName)"
+        },
+        {
+            "find": "__foundryModelVersion__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryModelVersion)"
+        },
+        {
+            "find": "__deploymentSkuName__",
+            "replaceWith": "$config(foundryAgents.infrastructure.deploymentSkuName)"
+        },
+        {
+            "find": "__deploymentCapacity__",
+            "replaceWith": "$config(foundryAgents.infrastructure.deploymentCapacity)"
+        },
+        {
+            "find": "__foundryProjectEndpoint__",
+            "replaceWith": "$config(foundryAgents.infrastructure.foundryProjectEndpoint)"
+        }
+    ]
+}
+
+          
+          
