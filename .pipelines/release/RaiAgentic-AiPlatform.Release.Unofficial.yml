@@ -28,7 +28,7 @@ resources:
       endpoint: github.com_RakeemRanger (1)
   pipelines:
     - pipeline: build
-      source: RaiAgentic-AiPlatform-Unofficial-Build
+      source: RaiAgentic-AiPlatform.Build.Unofficial
       branch: ${{ variables['Build.SourceBranch'] }}
       trigger: none
 
