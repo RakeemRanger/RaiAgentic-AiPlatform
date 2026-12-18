@@ -2,7 +2,7 @@
     "deployment": {
         "resourceGroupName": "$config(foundryAgents.infrastructure.foundryGroupName)",
         "location": "$config(foundryAgents.infrastructure.azureRegion)",
-        "createResourceGroup": "$config(foundryAgents.infrastructure.createResourceGroup)"
+        "createResourceGroup": "$config(foundryAgents.infrastructure.foundryGroupName)"
     },
     "reconcile": [
         {
