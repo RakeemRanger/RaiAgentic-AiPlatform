@@ -23,13 +23,3 @@ extends:
               - template: /.pipelines/builds/templates/FoundryArmBuildBundle.yml@self
                 parameters:
                   artifactName: drop_raiagentic-aiplatform
-
-      - stage: AiPlatformAppBuild
-        jobs:
-          - job: AiPlatformAppBuildBundle
-            pool:
-              vmImage: windows-latest
-            steps:
-              - template: /.pipelines/builds/templates/AgentAppBuildBundle.yml@self
-                parameters:
-                  artifactName: drop_aiplatform-app
