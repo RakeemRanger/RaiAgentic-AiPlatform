@@ -1,0 +1,35 @@
+parameters:
+  - name: environment
+    type: string
+    values:
+      - test
+      - stage
+      - prod
+  - name: geography
+    type: string
+    default: eastus
+    values:
+      - eastus
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: 'Select Python for post-deploy validation'
+    inputs:
+      versionSpec: '3.11'
+
+  - task: AzureCLI@2
+    displayName: 'Validate Foundry model deployment'
+    inputs:
+      azureSubscription: 'rai-ccf-arm-dev'
+      scriptType: pscore
+      scriptLocation: inlineScript
+      inlineScript: |
+        $appRoot = '$(Build.Repository.LocalPath)'
+        $settingsPath = Join-Path '$(Pipeline.Workspace)/s/Rai.Agentic.Settings' 'src/Agentic/${{ parameters.environment }}/${{ parameters.geography }}-${{ parameters.environment }}.json'
+        $scripts = Join-Path $appRoot '.pipelines/scripts/release'
+
+        python -m pip install --quiet -r (Join-Path $scripts 'requirements.txt')
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        python (Join-Path $scripts 'deployment_validations.py') --settings $settingsPath
+        exit $LASTEXITCODE

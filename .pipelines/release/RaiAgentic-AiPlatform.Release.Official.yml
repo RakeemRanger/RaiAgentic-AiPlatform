@@ -46,3 +46,8 @@ extends:
           environment: ${{ parameters.environment }}
           geography: ${{ parameters.geography }}
           armArtifactName: drop_official-arm-template
+    validationSteps:
+      - template: /.pipelines/release/templates/PostDeployValidations.yml@self
+        parameters:
+          environment: ${{ parameters.environment }}
+          geography: ${{ parameters.geography }}

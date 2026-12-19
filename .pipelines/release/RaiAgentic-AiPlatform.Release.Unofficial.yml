@@ -45,3 +45,8 @@ extends:
           environment: ${{ parameters.environment }}
           geography: ${{ parameters.geography }}
           armArtifactName: drop_raiagentic-aiplatform
+    validationSteps:
+      - template: /.pipelines/release/templates/PostDeployValidations.yml@self
+        parameters:
+          environment: ${{ parameters.environment }}
+          geography: ${{ parameters.geography }}
