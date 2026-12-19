@@ -14,7 +14,7 @@ steps:
   - task: PowerShell@2
     displayName: 'Download dependencies'
     inputs:
-      workingDirectory: '$(Build.SourcesDirectory)/src/agent'
+      workingDirectory: '$(Build.SourcesDirectory)agent/src/agent'
       filePath: inline
       script: |
          pip install uv 
