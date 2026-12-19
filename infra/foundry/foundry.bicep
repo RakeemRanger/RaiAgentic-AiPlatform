@@ -33,8 +33,6 @@ resource foundryAccnt 'Microsoft.CognitiveServices/accounts@2026-11-15-preview' 
     publicNetworkAccess: 'Disabled'
     networkAcls: {
       defaultAction: 'Allow'
-      virtualNetworkRules: []
-      ipRules: []
     }
 
   }
