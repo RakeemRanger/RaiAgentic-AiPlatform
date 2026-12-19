@@ -31,6 +31,7 @@ resource foundryAccnt 'Microsoft.CognitiveServices/accounts@2026-11-15-preview' 
     disableLocalAuth: disableLocalAuth
     defaultProject: foundryProjectName
     publicNetworkAccess: 'Disabled'
+    networkAcls: {defaultAction: 'Allow'}
 
   }
 }

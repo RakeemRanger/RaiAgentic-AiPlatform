@@ -25,7 +25,7 @@ steps:
     inputs:
       targetType: inline
       script: |
-        python -m pytest "$(Build.SourcesDirectory)/test" --junitxml="$(Agent.TempDirectory)/pytest-results.xml"
+        python -m pytest "$(Build.SourcesDirectory)/test" --junitxml="$(Agent.TempDirectory)/infra-pytest-results.xml"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   - task: PublishTestResults@2
@@ -33,7 +33,7 @@ steps:
     condition: succeededOrFailed()
     inputs:
       testResultsFormat: JUnit
-      testResultsFiles: '$(Agent.TempDirectory)/pytest-results.xml'
+      testResultsFiles: '$(Agent.TempDirectory)/infra-pytest-results.xml'
       testRunTitle: 'Python tests'
 
   - task: PowerShell@2

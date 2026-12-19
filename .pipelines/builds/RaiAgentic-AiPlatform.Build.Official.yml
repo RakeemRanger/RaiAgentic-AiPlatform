@@ -7,7 +7,7 @@ resources:
       endpoint: github.com_RakeemRanger (1)
 
 variables:
-  BUILD_SCRIPT: '$(Build.SourcesDirectory)/.pipelines/scripts/builds/build.py'
+  BUILD_SCRIPT: '$(Build.SourcesDirectory)/.pipelines/scripts/builds/foundry_arm_build.py'
 
 extends:
   template: /v2/rai-arm-governed-pipeline.yml@templates
@@ -20,6 +20,17 @@ extends:
             pool:
               vmImage: windows-latest
             steps:
-              - template: /.pipelines/builds/templates/BuildBundle.yml@self
+              - template: /.pipelines/builds/templates/FoundryArmBuildBundle.yml@self
                 parameters:
                   artifactName: drop_arm-template
+
+      - stage: AiPlatformAppBuild
+        jobs:
+          - job: AiPlatformAppBuildBundle
+            pool:
+              vmImage: windows-latest
+            steps:
+              - template: /.pipelines/builds/templates/AgentAppBuildBundle.yml@self
+                parameters:
+                  artifactName: drop_aiplatform-app
+

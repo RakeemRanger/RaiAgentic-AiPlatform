@@ -1,0 +1,22 @@
+[project]
+name = "agent"
+version = "1.2.0"
+description = "RAI AiPlatform app packaged with uv_build"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=9.2.0",
+    "agent_framework>=1.29.0",
+    "fastapi>=0.115.0",
+    "azure_functions>=2.4.0",
+    "uvicorn>=0.32.0"
+]
+
+[project.scripts]
+rai-aiplatform = "agent.main:run"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agent"
