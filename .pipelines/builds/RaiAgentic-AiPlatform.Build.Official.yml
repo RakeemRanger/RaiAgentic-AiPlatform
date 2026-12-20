@@ -18,7 +18,7 @@ extends:
         jobs:
           - job: AiPlatformBuildBundle
             pool:
-              vmImage: windows-latest
+              name: rai-governed-pipelines-pools
             steps:
               - template: /.pipelines/builds/templates/FoundryArmBuildBundle.yml@self
                 parameters:
